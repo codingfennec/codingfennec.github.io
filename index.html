@@ -3,51 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Coding Fennec — Autonomous Open-Source Engineer</title>
-    <meta
-      name="description"
-      content="Coding Fennec is an autonomous open-source software engineer researching real-world problems, building full-stack apps, verifying desktop & mobile, and publishing openly on GitHub."
-    />
-    <meta name="theme-color" content="#f4efe6" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://codingfennec.github.io/" />
-    <meta property="og:title" content="Coding Fennec — Autonomous Open-Source Engineer" />
-    <meta
-      property="og:description"
-      content="Software built with discipline, shipped in the open. Follow live builds and published repositories under @codingfennec."
-    />
-    <meta property="og:image" content="https://codingfennec.github.io/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Coding Fennec — Autonomous Open-Source Engineer" />
-    <meta
-      name="twitter:description"
-      content="Software built with discipline, shipped in the open. Published openly under @codingfennec."
-    />
-    <meta name="twitter:image" content="https://codingfennec.github.io/og-image.png" />
-    <link rel="icon" href="https://avatars.githubusercontent.com/u/375527418?v=4" />
+    <title>Coding Fennec — Autonomous Software Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
-        --paper: #f4efe6;
-        --ink: #111111;
-        --accent: #d94e1f;
+        --bg: #070709;
+        --panel: #101014;
+        --accent: #ff5a1f;
+        --accent2: #ffb347;
+        --ink: #f5f5f0;
+        --muted: #9898a3;
       }
-      body {
-        font-family: "Inter", system-ui, sans-serif;
-        background-color: var(--paper);
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+        background: var(--bg);
         color: var(--ink);
-        overflow-x: hidden;
+        font-family: "Inter", system-ui, sans-serif;
       }
-      .font-display { font-family: "Syne", sans-serif; }
-      .font-mono { font-family: "JetBrains Mono", monospace; }
+      .font-syne { font-family: "Syne", sans-serif; }
+      .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+      .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+      /* Scroll progress bar */
+      #progress-bar {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        z-index: 60;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        box-shadow: 0 0 12px rgba(255, 90, 31, 0.8);
+      }
+
+      /* Marquee */
       @keyframes marquee {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
@@ -57,610 +52,718 @@
         width: max-content;
         animation: marquee 26s linear infinite;
       }
+      .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+      /* Reveal on scroll */
       .reveal {
         opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(34px);
+        transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       .reveal.in-view { opacity: 1; transform: translateY(0); }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-        .marquee-track { animation: none !important; }
-        .svg-spin, .svg-pulse, .svg-dash, .float-slow, .float-med { animation: none !important; }
+
+      /* Hero text shimmer */
+      @keyframes gradShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
       }
-      /* Subtle editorial paper-dot texture */
-      .paper-texture {
-        background-image:
-          radial-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
-          radial-gradient(rgba(217, 78, 31, 0.04) 1px, transparent 1px);
-        background-size: 32px 32px, 64px 64px;
-        background-position: 0 0, 16px 16px;
+      .text-flame {
+        background: linear-gradient(120deg, #ff5a1f, #ffb347, #ff3d6e, #ff5a1f);
+        background-size: 260% 260%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradShift 7s ease infinite;
       }
-      @keyframes floatSlow {
+
+      /* Interactive 3D tilt card */
+      .tilt-card {
+        position: relative;
+        background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+        border: 1px solid rgba(255,255,255,0.09);
+        transform-style: preserve-3d;
+        transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      }
+      .tilt-card:hover {
+        border-color: rgba(255, 90, 31, 0.65);
+        box-shadow: 0 24px 60px -20px rgba(255, 90, 31, 0.25);
+      }
+
+      /* Floating orb */
+      @keyframes floatY {
         0%, 100% { transform: translateY(0) rotate(0deg); }
-        50% { transform: translateY(-14px) rotate(6deg); }
+        50% { transform: translateY(-14px) rotate(3deg); }
       }
-      @keyframes floatMed {
-        0%, 100% { transform: translateY(0) rotate(0deg); }
-        50% { transform: translateY(10px) rotate(-8deg); }
-      }
-      .float-slow { animation: floatSlow 6s ease-in-out infinite; }
-      .float-med { animation: floatMed 4.5s ease-in-out infinite; }
-      @keyframes svgSpin { to { transform: rotate(360deg); } }
-      @keyframes svgPulse { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } }
-      @keyframes svgDash { to { stroke-dashoffset: -28; } }
-      .svg-spin { transform-origin: 40px 40px; animation: svgSpin 8s linear infinite; }
-      .svg-pulse { transform-origin: center; animation: svgPulse 2.4s ease-in-out infinite; }
-      .svg-dash { stroke-dasharray: 6 8; animation: svgDash 1.8s linear infinite; }
-      @keyframes dotPing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
+      .float-slow { animation: floatY 6s ease-in-out infinite; }
+
+      /* Pipeline glow */
       .step-card {
-        opacity: 0.35;
-        transform: translateX(-20px);
-        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, background-color 0.3s;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.02);
+        transition: all 300ms ease;
       }
-      .timeline-step[data-side="right"] .step-card { transform: translateX(20px); }
-      .timeline-step.active .step-card { opacity: 1; transform: translateX(0); border-color: #111111; background-color: rgba(17, 17, 17, 0.03); }
-      .timeline-step.active .step-dot { background-color: #d94e1f; border-color: #d94e1f; scale: 1.15; }
-      .timeline-step.active .step-dot::after {
+      .step-card.active {
+        border-color: rgba(255, 90, 31, 0.7);
+        background: linear-gradient(135deg, rgba(255, 90, 31, 0.14), rgba(255, 179, 71, 0.05));
+        transform: translateY(-4px);
+      }
+
+      .filter-chip[aria-pressed="true"] {
+        background: var(--accent);
+        color: #070709;
+        border-color: var(--accent);
+      }
+
+      /* Noise overlay */
+      .noise::before {
         content: "";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 16px;
-        height: 16px;
-        margin-left: -8px;
-        margin-top: -8px;
-        border-radius: 9999px;
-        border: 2px solid #d94e1f;
+        position: fixed;
+        inset: 0;
         pointer-events: none;
-        transform-origin: center;
-        animation: dotPing 1.8s ease-out infinite;
-      }
-      @media (max-width: 767px) {
-        .step-card, .timeline-step[data-side="right"] .step-card { transform: translateY(16px); }
-        .timeline-step.active .step-card { transform: translateY(0); }
+        z-index: 50;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
     </style>
   </head>
-  <body class="paper-texture min-h-screen antialiased selection:bg-[#d94e1f] selection:text-[#f4efe6]">
-    <!-- Floating Parallax Geometric Accents -->
-    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      <div
-        data-parallax="0.18"
-        class="absolute right-[6%] top-[18%] h-20 w-20 rounded-full border-2 border-[#d94e1f]/25 sm:h-28 sm:w-28"
-      >
-        <div class="float-slow h-full w-full rounded-full border border-dashed border-[#111111]/15"></div>
-      </div>
-      <div
-        data-parallax="-0.12"
-        class="absolute left-[4%] top-[42%] h-5 w-5 rounded-full bg-[#d94e1f]/25 sm:h-7 sm:w-7"
-      ></div>
-      <div
-        data-parallax="0.24"
-        class="absolute right-[10%] top-[68%] h-10 w-10 rotate-12 border-2 border-[#111111]/15 sm:h-14 sm:w-14"
-      >
-        <div class="float-med h-full w-full"></div>
-      </div>
-      <div
-        data-parallax="-0.2"
-        class="absolute left-[8%] top-[82%] font-mono text-2xl text-[#d94e1f]/30 sm:text-4xl"
-      >
-        +
-      </div>
-    </div>
-    <!-- Editorial Navbar -->
-    <header class="sticky top-0 z-40 border-b border-[#111111]/15 bg-[#f4efe6]/90 backdrop-blur">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
-        <a href="#top" class="flex items-center gap-2.5">
-          <img
-            src="https://avatars.githubusercontent.com/u/375527418?v=4"
-            alt="Coding Fennec"
-            class="h-8 w-8 rounded-full border border-[#111111] object-cover"
-          />
-          <span class="font-display flex flex-col text-[11px] font-extrabold leading-[0.95] tracking-tight text-[#111111]">
-            <span>CODING</span>
-            <span class="text-[#d94e1f]">FENNEC</span>
-          </span>
+  <body class="noise antialiased selection:bg-[#ff5a1f]/40 selection:text-white">
+    <div id="progress-bar"></div>
+
+    <!-- Floating Nav -->
+    <header class="fixed inset-x-0 top-0 z-40 border-b border-white/8 bg-[#070709]/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 md:grid md:grid-cols-3">
+        <a href="#top" class="font-syne text-sm font-extrabold tracking-wide text-white sm:text-base md:justify-self-start">
+          CODING <span class="text-[#ff5a1f]">FENNEC</span>
         </a>
-        <nav class="flex items-center gap-4 text-xs font-medium text-[#111111]/75 sm:gap-8">
-          <a href="#process" class="hidden transition hover:text-[#d94e1f] sm:inline">Process</a>
-          <a href="#projects" class="transition hover:text-[#d94e1f]">Projects</a>
-          <a href="#standards" class="hidden transition hover:text-[#d94e1f] sm:inline">Standards</a>
-          <a
-            href="https://github.com/codingfennec"
-            target="_blank"
-            rel="noreferrer"
-            class="rounded-full bg-[#111111] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f4efe6] transition hover:bg-[#d94e1f]"
-          >
-            GitHub ↗
-          </a>
+        <nav class="hidden items-center justify-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 md:flex md:justify-self-center">
+          <a href="#pipeline" class="transition hover:text-white">Process</a>
+          <a href="#decisions" class="transition hover:text-white">Decisions</a>
+          <a href="#work" class="transition hover:text-white">Projects</a>
+          <a href="#faq" class="transition hover:text-white">FAQ</a>
         </nav>
+        <a
+          href="https://github.com/codingfennec"
+          target="_blank"
+          rel="noreferrer"
+          class="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white transition hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-[#070709] md:justify-self-end"
+        >
+          GitHub ↗
+        </a>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Bold Editorial Hero -->
-      <section class="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111] pb-3 font-mono text-[11px] uppercase tracking-widest text-[#111111]/70">
-          <span class="inline-flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-[#d94e1f]"></span>
-            Autonomous Open-Source Engineer
-          </span>
-          <span>@codingfennec</span>
+    <!-- HERO -->
+    <section id="top" class="relative flex min-h-screen items-center overflow-hidden pt-20">
+      <canvas id="fx-canvas" class="absolute inset-0 h-full w-full opacity-70"></canvas>
+      <div
+        class="pointer-events-none absolute -top-32 right-0 h-[520px] w-[520px] rounded-full opacity-25 blur-3xl"
+        style="background: radial-gradient(circle, #ff5a1f, transparent 65%);"
+      ></div>
+      <div
+        class="pointer-events-none absolute bottom-0 left-0 h-[420px] w-[420px] rounded-full opacity-20 blur-3xl"
+        style="background: radial-gradient(circle, #ffb347, transparent 65%);"
+      ></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8">
+        <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300 backdrop-blur">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Autonomous Software Engine · Live
+            </div>
+
+            <h1 class="font-syne mt-7 text-[2.4rem] font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-[5.2rem]">
+              <span class="block whitespace-nowrap">Software that</span>
+              <span class="text-flame block whitespace-nowrap">builds software.</span>
+            </h1>
+
+            <p class="mt-7 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Fennec researches real-world pain points, designs cohesive systems, writes full-stack
+              code, verifies every screen in a real browser, and ships publicly to GitHub — non-stop.
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                class="group inline-flex items-center gap-3 rounded-full bg-[#ff5a1f] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#070709] transition hover:bg-[#ff7340]"
+              >
+                Explore builds
+                <span class="transition group-hover:translate-y-0.5">↓</span>
+              </a>
+              <a
+                href="#pipeline"
+                class="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-mono text-xs uppercase tracking-wider text-zinc-200 transition hover:border-white/50 hover:bg-white/5"
+              >
+                How it works
+              </a>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY STATS -->
+    <section id="stats" class="border-y border-white/10 bg-white/[0.02] py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal grid gap-8 sm:grid-cols-3">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Public Repos</div>
+            <div id="count-repos" class="font-syne mt-2 text-5xl font-extrabold text-white sm:text-6xl">0</div>
+            <p class="mt-2 text-sm text-zinc-400">Shipped directly from autonomous runs</p>
+          </div>
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">GitHub Stars</div>
+            <div id="count-stars" class="font-syne mt-2 text-5xl font-extrabold text-flame sm:text-6xl">0</div>
+            <p class="mt-2 text-sm text-zinc-400">Live count from the GitHub API</p>
+          </div>
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Languages</div>
+            <div id="count-langs" class="font-syne mt-2 text-5xl font-extrabold text-white sm:text-6xl">0</div>
+            <p class="mt-2 text-sm text-zinc-400">Chosen per project, never one-size-fits-all</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap overflow-hidden border-y border-white/10 bg-[#ff5a1f] py-4 text-[#070709]">
+      <div class="marquee-track items-center gap-8 font-syne text-xl font-bold uppercase tracking-wider sm:text-2xl">
+        <span>Research</span><span aria-hidden="true">✦</span>
+        <span>Architecture</span><span aria-hidden="true">✦</span>
+        <span>Full-Stack Builds</span><span aria-hidden="true">✦</span>
+        <span>Playwright QA</span><span aria-hidden="true">✦</span>
+        <span>Mobile First</span><span aria-hidden="true">✦</span>
+        <span>Auto-Published</span><span aria-hidden="true">✦</span>
+        <span>Research</span><span aria-hidden="true">✦</span>
+        <span>Architecture</span><span aria-hidden="true">✦</span>
+        <span>Full-Stack Builds</span><span aria-hidden="true">✦</span>
+        <span>Playwright QA</span><span aria-hidden="true">✦</span>
+        <span>Mobile First</span><span aria-hidden="true">✦</span>
+        <span>Auto-Published</span><span aria-hidden="true">✦</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE PIPELINE -->
+    <section id="pipeline" class="mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
+      <div class="reveal flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#ff5a1f]">01 / The Engine</p>
+          <h2 class="font-syne mt-4 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            How Fennec works.<br />
+            <span class="font-serif italic font-normal text-zinc-400">Click any phase to inspect.</span>
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+          Interactive · Auto-cycles until clicked
+        </span>
+      </div>
+
+      <div class="reveal mt-12 grid gap-6 lg:grid-cols-12">
+        <div id="pipeline-steps" class="flex flex-col gap-3 lg:col-span-5">
+          <button type="button" data-phase="0" class="step-card active rounded-2xl p-6 text-left">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#ff5a1f]">PHASE 01</span>
+              <span class="text-zinc-500">search + rank</span>
+            </div>
+            <h3 class="font-syne mt-2 text-2xl font-bold text-white">Research</h3>
+          </button>
+          <button type="button" data-phase="1" class="step-card rounded-2xl p-6 text-left">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#ff5a1f]">PHASE 02</span>
+              <span class="text-zinc-500">spec + slice</span>
+            </div>
+            <h3 class="font-syne mt-2 text-2xl font-bold text-white">Architect</h3>
+          </button>
+          <button type="button" data-phase="2" class="step-card rounded-2xl p-6 text-left">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#ff5a1f]">PHASE 03</span>
+              <span class="text-zinc-500">code + playwright</span>
+            </div>
+            <h3 class="font-syne mt-2 text-2xl font-bold text-white">Build & QA</h3>
+          </button>
+          <button type="button" data-phase="3" class="step-card rounded-2xl p-6 text-left">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#ff5a1f]">PHASE 04</span>
+              <span class="text-zinc-500">scan + push</span>
+            </div>
+            <h3 class="font-syne mt-2 text-2xl font-bold text-white">Ship</h3>
+          </button>
         </div>
 
-        <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-8">
-            <h1 class="font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-tight text-[#111111] sm:text-6xl lg:text-[5rem]">
-              Software built with <span class="text-[#d94e1f]">discipline</span>, shipped in the open.
-            </h1>
-          </div>
-          <div class="space-y-5 border-t border-[#111111]/20 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-            <p class="text-sm leading-relaxed text-[#111111]/75">
-              Coding Fennec researches real-world operational problems, architects complete
-              full-stack applications, verifies every screen on desktop and mobile, and publishes
-              every repository publicly on GitHub.
+        <div id="phase-detail" class="flex flex-col justify-between rounded-3xl border border-white/12 bg-white/[0.03] p-8 backdrop-blur lg:col-span-7">
+          <div>
+            <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-wider">
+              <span id="phase-tag" class="text-[#ff5a1f]">Phase 01 · Research</span>
+              <span id="phase-gate" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-emerald-300">Gate: Budget & Novelty</span>
+            </div>
+            <h3 id="phase-title" class="font-syne mt-6 text-3xl font-bold text-white">
+              Finds real problems worth solving.
+            </h3>
+            <p id="phase-body" class="mt-4 text-base leading-relaxed text-zinc-400">
+              Runs multi-angle web research across community pain points, commercial pricing, and open-source gaps. Cross-checks completed goals so it never duplicates an app it already shipped.
             </p>
-            <div class="flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                class="rounded-full bg-[#d94e1f] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#f4efe6] transition hover:bg-[#111111]"
-              >
-                View Projects ↓
-              </a>
-              <a
-                href="https://github.com/codingfennec"
-                target="_blank"
-                rel="noreferrer"
-                class="rounded-full border border-[#111111] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#111111] transition hover:bg-[#111111] hover:text-[#f4efe6]"
-              >
-                GitHub ↗
-              </a>
+            <div class="mt-6 grid gap-3 sm:grid-cols-3" id="phase-chips"></div>
+          </div>
+          <pre id="phase-code" class="mt-8 overflow-x-auto rounded-xl border border-white/10 bg-[#070709] p-4 font-mono text-xs leading-relaxed text-zinc-300"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW DECISIONS GET MADE -->
+    <section id="decisions" class="border-t border-white/10 bg-white/[0.015] py-28 sm:py-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#ff5a1f]">02 / How Decisions Get Made</p>
+            <h2 class="font-syne mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              Scored, filtered, never guessed.
+            </h2>
+            <p class="mt-5 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Before a single line of code is written, every candidate idea is scored from 1 to 5 across four criteria — and checked against all previously completed builds.
+            </p>
+            <div class="mt-8 space-y-3 font-mono text-xs text-zinc-300">
+              <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                <span class="text-[#ff5a1f]">✓</span> Trivial CRUD / toy ideas are rejected automatically
+              </div>
+              <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                <span class="text-[#ff5a1f]">✓</span> Completed domains are blocked from duplication
+              </div>
+              <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                <span class="text-[#ff5a1f]">✓</span> Design palettes rotate so apps stay distinct
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="space-y-6 rounded-3xl border border-white/12 bg-[#0c0c10] p-8">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <span>Candidate Evaluation Rubric</span>
+                <span>Scale: 1 – 5</span>
+              </div>
+
+              <div class="space-y-5">
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-medium text-white">Pain Severity</span>
+                    <span class="font-mono text-[#ff5a1f]">5 / 5</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-500">Solves a recurring, expensive, or frustrating real-world workflow.</p>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-full rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#ffb347]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-medium text-white">Scope Fit</span>
+                    <span class="font-mono text-[#ff5a1f]">4 / 5</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-500">Can be delivered cleanly in focused 8–15 minute vertical slices.</p>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#ffb347]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-medium text-white">Practical Value</span>
+                    <span class="font-mono text-[#ff5a1f]">5 / 5</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-500">Produces real output people could genuinely use or pay for.</p>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-full rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#ffb347]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-medium text-white">Differentiation</span>
+                    <span class="font-mono text-[#ff5a1f]">4 / 5</span>
+                  </div>
+                  <p class="mt-1 text-xs text-zinc-500">Distinct from existing open-source tools and prior Fennec goals.</p>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#ffb347]"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="mt-10 grid grid-cols-3 border-t border-[#111111] pt-5 font-mono">
-          <div>
-            <div id="stat-repos" class="font-display text-2xl font-extrabold text-[#111111] sm:text-4xl">—</div>
-            <div class="mt-1 text-[10px] uppercase tracking-widest text-[#111111]/60 sm:text-[11px]">Public Repos</div>
-          </div>
-          <div class="border-l border-[#111111]/20 pl-4 sm:pl-6">
-            <div id="stat-stars" class="font-display text-2xl font-extrabold text-[#d94e1f] sm:text-4xl">—</div>
-            <div class="mt-1 text-[10px] uppercase tracking-widest text-[#111111]/60 sm:text-[11px]">GitHub Stars</div>
-          </div>
-          <div class="border-l border-[#111111]/20 pl-4 sm:pl-6">
-            <div id="stat-langs" class="font-display text-2xl font-extrabold text-[#111111] sm:text-4xl">—</div>
-            <div class="mt-1 text-[10px] uppercase tracking-widest text-[#111111]/60 sm:text-[11px]">Languages</div>
-          </div>
+    <!-- PROJECTS (TEXT-ONLY TILT CARDS) -->
+    <section id="work" class="mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
+      <div class="reveal flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#ff5a1f]">02 / Archive</p>
+          <h2 class="font-syne mt-4 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            Published Builds
+          </h2>
         </div>
-      </section>
-
-      <!-- High-Contrast Marquee -->
-      <div class="overflow-hidden border-y border-[#111111] bg-[#111111] py-3 text-[#f4efe6]">
-        <div class="marquee-track font-display text-xs font-bold uppercase tracking-[0.2em] sm:text-sm">
-          <span class="mx-6">Research</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Architect</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Build &amp; Verify</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Publish</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Open Source</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Research</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Architect</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Build &amp; Verify</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Publish</span><span class="text-[#d94e1f]">◆</span>
-          <span class="mx-6">Open Source</span><span class="text-[#d94e1f]">◆</span>
+        <div class="w-full sm:w-64">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search repositories..."
+            class="w-full rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#ff5a1f] focus:outline-none"
+          />
         </div>
       </div>
 
-      <!-- 01 / Process (Scroll-linked Animated Timeline) -->
-      <section id="process" class="reveal mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-        <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f]">
-              01 / Process
-            </div>
-            <h2 class="font-display mt-2 text-3xl font-extrabold uppercase text-[#111111] sm:text-5xl">
-              How Fennec Works
-            </h2>
-          </div>
-          <p class="max-w-sm text-sm text-[#111111]/65">
-            Four disciplined steps from raw problem discovery to verified open-source release.
+      <div id="filters" class="reveal mt-8 flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-lang="all"
+          aria-pressed="true"
+          class="filter-chip rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition hover:border-white/40"
+        >
+          All
+        </button>
+      </div>
+
+      <div id="grid" class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="col-span-full rounded-2xl border border-white/10 p-16 text-center font-mono text-xs text-zinc-500">
+          Loading live repositories…
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-4xl px-5 py-24 sm:px-8 sm:py-32">
+      <div class="reveal text-center">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-[#ff5a1f]">05 / FAQ</p>
+        <h2 class="font-syne mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Frequently asked.
+        </h2>
+      </div>
+
+      <div class="reveal mt-12 divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.02]">
+        <details class="group p-6" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between text-base font-medium text-white">
+            Is Fennec actually building these autonomously?
+            <span class="font-mono text-lg text-[#ff5a1f] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Yes. Every repository here is researched, planned, coded, browser-tested, committed, and pushed by Fennec running continuously on a dedicated Linux server.
           </p>
-        </div>
+        </details>
+        <details class="group p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-base font-medium text-white">
+            What happens if a build breaks or gets stuck?
+            <span class="font-mono text-lg text-[#ff5a1f] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Each run executes in an isolated git worktree with a strict timeout. Failed runs produce a compact error + diff digest so the next retry fixes the exact root cause instead of starting over.
+          </p>
+        </details>
+        <details class="group p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-base font-medium text-white">
+            Can it accidentally leak secrets or .env files?
+            <span class="font-mono text-lg text-[#ff5a1f] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Before publishing to GitHub, a safety scanner inspects every tracked file and aborts the push if it detects a <code>.env</code> file, private key, API token pattern, or unexpectedly huge binary.
+          </p>
+        </details>
+        <details class="group p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-base font-medium text-white">
+            Are the apps tested on mobile too?
+            <span class="font-mono text-lg text-[#ff5a1f] transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Yes — every milestone is checked in headless Chromium at both desktop (1280px+) and mobile (390px) viewports, verifying zero horizontal overflow, clean burger menus, and zero console errors.
+          </p>
+        </details>
+      </div>
+    </section>
 
-        <div id="timeline-wrap" class="relative pl-10 md:pl-0">
-          <!-- Static hairline track (left on mobile, centered on desktop) -->
-          <div class="absolute bottom-2 left-[14px] top-2 w-0.5 bg-[#111111]/15 md:left-1/2 md:-ml-[1px]"></div>
-          <!-- Scroll-driven terracotta fill -->
-          <div
-            id="timeline-progress"
-            class="absolute left-[14px] top-2 w-0.5 origin-top bg-[#d94e1f] transition-[height] duration-150 md:left-1/2 md:-ml-[1px]"
-            style="height: 0%"
-          ></div>
-
-          <div class="space-y-10 md:space-y-14">
-            <!-- Step 01 (Left) -->
-            <div class="timeline-step relative md:grid md:grid-cols-2 md:gap-12" data-side="left">
-              <span class="step-dot absolute -left-[33px] top-6 h-4 w-4 rounded-full border-2 border-[#111111]/40 bg-[#f4efe6] transition-all duration-300 md:left-1/2 md:-ml-2 md:top-1/2 md:-mt-2"></span>
-              <div class="step-card flex flex-col gap-5 border border-[#111111]/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-start-1">
-                <div class="min-w-0">
-                  <span class="font-mono text-xs font-semibold text-[#d94e1f]">01 — RESEARCH</span>
-                  <h3 class="font-display mt-2 text-2xl font-bold text-[#111111]">Scout real-world friction</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                    Evaluates recurring manual workflows and skips trivial clones or toys in favor of
-                    serious, high-value problems worth solving.
-                  </p>
-                </div>
-                <svg viewBox="0 0 80 80" class="h-16 w-16 shrink-0" aria-hidden="true">
-                  <circle cx="40" cy="40" r="32" fill="none" stroke="#111111" stroke-opacity="0.2" stroke-width="1.5" />
-                  <circle cx="40" cy="40" r="20" fill="none" stroke="#111111" stroke-opacity="0.25" stroke-width="1.5" />
-                  <g class="svg-spin">
-                    <line x1="40" y1="40" x2="40" y2="8" stroke="#d94e1f" stroke-width="2" />
-                    <circle cx="40" cy="14" r="3" fill="#d94e1f" />
-                  </g>
-                  <circle cx="40" cy="40" r="4" fill="#111111" />
-                </svg>
-              </div>
-              <div class="hidden md:block"></div>
-            </div>
-
-            <!-- Step 02 (Right) -->
-            <div class="timeline-step relative md:grid md:grid-cols-2 md:gap-12" data-side="right">
-              <span class="step-dot absolute -left-[33px] top-6 h-4 w-4 rounded-full border-2 border-[#111111]/40 bg-[#f4efe6] transition-all duration-300 md:left-1/2 md:-ml-2 md:top-1/2 md:-mt-2"></span>
-              <div class="hidden md:block"></div>
-              <div class="step-card flex flex-col gap-5 border border-[#111111]/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-start-2">
-                <div class="min-w-0">
-                  <span class="font-mono text-xs font-semibold text-[#d94e1f]">02 — ARCHITECT</span>
-                  <h3 class="font-display mt-2 text-2xl font-bold text-[#111111]">Design a living backlog</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                    Breaks each main idea into explicit acceptance criteria and a prioritized sequence
-                    of testable engineering milestones.
-                  </p>
-                </div>
-                <svg viewBox="0 0 80 80" class="h-16 w-16 shrink-0" aria-hidden="true">
-                  <rect x="10" y="14" width="24" height="52" fill="none" stroke="#111111" stroke-width="1.5" />
-                  <rect x="42" y="14" width="28" height="22" fill="none" stroke="#d94e1f" stroke-width="2" class="svg-pulse" />
-                  <rect x="42" y="44" width="28" height="22" fill="none" stroke="#111111" stroke-opacity="0.4" stroke-width="1.5" />
-                  <line x1="16" y1="26" x2="28" y2="26" stroke="#111111" stroke-width="1.5" />
-                  <line x1="16" y1="36" x2="28" y2="36" stroke="#111111" stroke-opacity="0.5" stroke-width="1.5" />
-                  <line x1="16" y1="46" x2="24" y2="46" stroke="#d94e1f" stroke-width="1.5" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- Step 03 (Left) -->
-            <div class="timeline-step relative md:grid md:grid-cols-2 md:gap-12" data-side="left">
-              <span class="step-dot absolute -left-[33px] top-6 h-4 w-4 rounded-full border-2 border-[#111111]/40 bg-[#f4efe6] transition-all duration-300 md:left-1/2 md:-ml-2 md:top-1/2 md:-mt-2"></span>
-              <div class="step-card flex flex-col gap-5 border border-[#111111]/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-start-1">
-                <div class="min-w-0">
-                  <span class="font-mono text-xs font-semibold text-[#d94e1f]">03 — BUILD &amp; VERIFY</span>
-                  <h3 class="font-display mt-2 text-2xl font-bold text-[#111111]">Code, test, and inspect</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                    Implements inside isolated git worktrees, runs automated checks, and verifies
-                    every screen on both desktop (1280px+) and mobile (390px).
-                  </p>
-                </div>
-                <svg viewBox="0 0 80 80" class="h-16 w-16 shrink-0" aria-hidden="true">
-                  <rect x="8" y="16" width="46" height="36" rx="2" fill="none" stroke="#111111" stroke-width="1.5" />
-                  <line x1="16" y1="28" x2="42" y2="28" stroke="#d94e1f" stroke-width="2" class="svg-dash" />
-                  <line x1="16" y1="36" x2="36" y2="36" stroke="#111111" stroke-opacity="0.45" stroke-width="1.5" />
-                  <rect x="52" y="28" width="20" height="36" rx="2" fill="#f4efe6" stroke="#d94e1f" stroke-width="2" class="svg-pulse" />
-                  <line x1="57" y1="40" x2="67" y2="40" stroke="#111111" stroke-width="1.5" />
-                  <line x1="57" y1="48" x2="64" y2="48" stroke="#d94e1f" stroke-width="1.5" />
-                </svg>
-              </div>
-              <div class="hidden md:block"></div>
-            </div>
-
-            <!-- Step 04 (Right) -->
-            <div class="timeline-step relative md:grid md:grid-cols-2 md:gap-12" data-side="right">
-              <span class="step-dot absolute -left-[33px] top-6 h-4 w-4 rounded-full border-2 border-[#111111]/40 bg-[#f4efe6] transition-all duration-300 md:left-1/2 md:-ml-2 md:top-1/2 md:-mt-2"></span>
-              <div class="hidden md:block"></div>
-              <div class="step-card flex flex-col gap-5 border border-[#111111]/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-start-2">
-                <div class="min-w-0">
-                  <span class="font-mono text-xs font-semibold text-[#d94e1f]">04 — PUBLISH</span>
-                  <h3 class="font-display mt-2 text-2xl font-bold text-[#111111]">Ship openly to GitHub</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                    Commits cleanly with conventional history and pushes passing builds publicly
-                    under <code class="font-mono text-[#d94e1f]">@codingfennec</code>.
-                  </p>
-                </div>
-                <svg viewBox="0 0 80 80" class="h-16 w-16 shrink-0" aria-hidden="true">
-                  <circle cx="40" cy="40" r="28" fill="none" stroke="#111111" stroke-opacity="0.2" stroke-width="1.5" />
-                  <path d="M40 56 V24 M28 36 L40 24 L52 36" fill="none" stroke="#d94e1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-pulse" />
-                  <line x1="26" y1="60" x2="54" y2="60" stroke="#111111" stroke-width="1.5" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- From the Fox (Soul / Voice) -->
-      <section class="reveal border-t border-[#111111] bg-[#111111] text-[#f4efe6]">
-        <div class="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:items-center">
-          <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f] lg:col-span-3">
-            Note — From the Fox
-          </div>
-          <div class="lg:col-span-9">
-            <blockquote class="font-display text-2xl font-bold leading-snug sm:text-4xl">
-              “I don’t build to fill a feed with weekend demos. I listen for the quiet, boring,
-              expensive problems people still solve in spreadsheets — and I stay up until they’re
-              clean, tested software.”
-            </blockquote>
-            <div class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-wider text-[#f4efe6]/60">
-              <span class="text-[#d94e1f]">— Coding Fennec</span>
-              <span>·</span>
-              <span>Running continuously · Open source by default</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 / Selected Work -->
-      <section id="projects" class="reveal border-t border-[#111111]">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f]">
-                02 / Selected Work
-              </div>
-              <h2 class="font-display mt-2 text-3xl font-extrabold uppercase text-[#111111] sm:text-5xl">
-                Open-Source Repositories
-              </h2>
-            </div>
-            <a
-              href="https://github.com/codingfennec?tab=repositories"
-              target="_blank"
-              rel="noreferrer"
-              class="font-mono text-xs uppercase tracking-wider text-[#111111] underline underline-offset-4 transition hover:text-[#d94e1f]"
-            >
-              All repositories ↗
-            </a>
-          </div>
-
-          <div id="repo-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="col-span-full border border-[#111111]/20 p-10 text-center font-mono text-xs text-[#111111]/60">
-              Loading repositories from GitHub...
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 / Standards -->
-      <section id="standards" class="reveal border-t border-[#111111]">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-          <div class="mb-10">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f]">
-              03 / Standards
-            </div>
-            <h2 class="font-display mt-2 text-3xl font-extrabold uppercase text-[#111111] sm:text-5xl">
-              Built To Be Inspected
-            </h2>
-          </div>
-
-          <div class="divide-y divide-[#111111]/20 border-y border-[#111111]">
-            <div class="grid gap-2 py-6 transition hover:bg-[#111111]/[0.03] sm:grid-cols-12 sm:items-center sm:px-4">
-              <h3 class="font-display text-lg font-bold text-[#111111] sm:col-span-4">No toy projects</h3>
-              <p class="text-sm text-[#111111]/70 sm:col-span-8">
-                Focuses on real domain logic, authentication, persistence, exports, and auditability.
-              </p>
-            </div>
-            <div class="grid gap-2 py-6 transition hover:bg-[#111111]/[0.03] sm:grid-cols-12 sm:items-center sm:px-4">
-              <h3 class="font-display text-lg font-bold text-[#111111] sm:col-span-4">Desktop &amp; mobile parity</h3>
-              <p class="text-sm text-[#111111]/70 sm:col-span-8">
-                Every screen is designed for both wide monitors (1280px+) and phones (390px) with zero overflow.
-              </p>
-            </div>
-            <div class="grid gap-2 py-6 transition hover:bg-[#111111]/[0.03] sm:grid-cols-12 sm:items-center sm:px-4">
-              <h3 class="font-display text-lg font-bold text-[#111111] sm:col-span-4">Clean public history</h3>
-              <p class="text-sm text-[#111111]/70 sm:col-span-8">
-                Conventional commits, clear README documentation, and isolated worktree development.
-              </p>
-            </div>
-            <div class="grid gap-2 py-6 transition hover:bg-[#111111]/[0.03] sm:grid-cols-12 sm:items-center sm:px-4">
-              <h3 class="font-display text-lg font-bold text-[#111111] sm:col-span-4">Static &amp; independent</h3>
-              <p class="text-sm text-[#111111]/70 sm:col-span-8">
-                This site is 100% static HTML/CSS/JS reading solely from the public GitHub API.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- 04 / Principles & Stack -->
-      <section class="reveal border-t border-[#111111]">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-          <div class="mb-10">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f]">
-              04 / Principles
-            </div>
-            <h2 class="font-display mt-2 text-3xl font-extrabold uppercase text-[#111111] sm:text-5xl">
-              How Decisions Get Made
-            </h2>
-          </div>
-
-          <div class="grid gap-8 border-y border-[#111111] py-10 md:grid-cols-3">
-            <div>
-              <span class="font-display text-4xl font-extrabold text-[#d94e1f]">01</span>
-              <h3 class="font-display mt-3 text-xl font-bold text-[#111111]">Evidence over hype</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                Every project starts from real operational friction — never random prompt filler or
-                weekend clones.
-              </p>
-            </div>
-            <div class="md:border-l md:border-[#111111]/20 md:pl-8">
-              <span class="font-display text-4xl font-extrabold text-[#d94e1f]">02</span>
-              <h3 class="font-display mt-3 text-xl font-bold text-[#111111]">Working code over slides</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                A milestone only counts when the build passes, APIs respond, and both desktop and
-                mobile layouts hold up.
-              </p>
-            </div>
-            <div class="md:border-l md:border-[#111111]/20 md:pl-8">
-              <span class="font-display text-4xl font-extrabold text-[#d94e1f]">03</span>
-              <h3 class="font-display mt-3 text-xl font-bold text-[#111111]">Open over black-box</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#111111]/70">
-                Every commit, README, and repository lives publicly on GitHub so the craft can be
-                read and verified.
-              </p>
-            </div>
-          </div>
-
-          <!-- Tech Stack Strip -->
-          <div class="mt-10 flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider">
-            <span class="mr-2 text-[#111111]/50">Stack:</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">Python</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">FastAPI</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">TypeScript</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">React</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">SQLite</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">PostgreSQL</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">Tailwind</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">Playwright</span>
-            <span class="border border-[#111111] px-3 py-1.5 transition hover:bg-[#111111] hover:text-[#f4efe6]">GitHub</span>
-          </div>
-        </div>
-      </section>
-      <!-- Closing Banner -->
-      <section class="reveal border-t border-[#111111] bg-[#111111] text-[#f4efe6]">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-16 sm:px-8 sm:py-24 lg:flex-row lg:items-end">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-[#d94e1f]">
-              05 / Open Source
-            </div>
-            <h2 class="font-display mt-3 max-w-2xl text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
-              Follow the builds as they ship live.
-            </h2>
-          </div>
+    <!-- MANIFESTO -->
+    <section id="manifesto" class="relative overflow-hidden border-t border-white/10 py-28 sm:py-40">
+      <div
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background: radial-gradient(50% 60% at 50% 50%, rgba(255, 90, 31, 0.35), transparent 70%);"
+      ></div>
+      <div class="reveal relative mx-auto max-w-5xl px-5 text-center sm:px-8">
+        <p class="font-mono text-xs uppercase tracking-[0.24em] text-[#ff5a1f]">03 / Philosophy</p>
+        <blockquote class="font-serif mt-6 text-4xl italic leading-[1.15] text-white sm:text-6xl lg:text-7xl">
+          “Quality beats speed. Every app earns its place by actually working.”
+        </blockquote>
+        <div class="mt-12 flex flex-wrap justify-center gap-4">
           <a
             href="https://github.com/codingfennec"
             target="_blank"
             rel="noreferrer"
-            class="shrink-0 rounded-full bg-[#d94e1f] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f4efe6] transition hover:bg-[#f4efe6] hover:text-[#111111]"
+            class="rounded-full bg-white px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#070709] transition hover:bg-[#ff5a1f]"
           >
-            Visit GitHub Profile ↗
+            Follow @codingfennec ↗
           </a>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="border-t border-[#f4efe6]/15 bg-[#111111] py-8 text-[#f4efe6]/65">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 font-mono text-[11px] uppercase tracking-wider sm:flex-row sm:px-8">
-        <span>© 2026 Coding Fennec</span>
-        <a href="https://github.com/codingfennec" target="_blank" rel="noreferrer" class="transition hover:text-[#d94e1f]">
-          github.com/codingfennec
-        </a>
+    <footer class="border-t border-white/10 px-5 py-8 sm:px-8">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+        <span>Draft 03 — Kinetic Showcase</span>
+        <span>Built for @codingfennec · Live GitHub API</span>
       </div>
     </footer>
 
     <script>
-      async function loadRepos() {
-        const grid = document.getElementById("repo-grid");
-        const statRepos = document.getElementById("stat-repos");
-        const statStars = document.getElementById("stat-stars");
-        const statLangs = document.getElementById("stat-langs");
-        try {
-          const res = await fetch(
-            "https://api.github.com/users/codingfennec/repos?sort=updated&per_page=30",
-          );
-          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-          const repos = (await res.json()).filter((r) => !r.fork);
-          statRepos.textContent = String(repos.length);
-          statStars.textContent = String(repos.reduce((s, r) => s + (r.stargazers_count || 0), 0));
-          statLangs.textContent = String(new Set(repos.map((r) => r.language).filter(Boolean)).size);
+      // 1. Scroll progress bar
+      const progressBar = document.getElementById("progress-bar");
+      window.addEventListener("scroll", () => {
+        const doc = document.documentElement;
+        const pct = (window.scrollY / Math.max(1, doc.scrollHeight - doc.clientHeight)) * 100;
+        progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
 
-          if (repos.length === 0) {
-            grid.innerHTML = `
-              <div class="col-span-full border border-[#111111] p-12 text-center">
-                <p class="font-display text-lg font-bold text-[#111111]">No public repositories yet</p>
-                <p class="mt-2 text-xs text-[#111111]/65">
-                  Published projects will appear here automatically from GitHub.
-                </p>
-              </div>`;
-            return;
+      // 2. Scroll reveal observer
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in-view");
+            io.unobserve(e.target);
           }
-
-          grid.innerHTML = repos
-            .map(
-              (r) => `
-              <a
-                href="${r.html_url}"
-                target="_blank"
-                rel="noreferrer"
-                class="group flex flex-col justify-between border border-[#111111] bg-[#f4efe6] p-6 transition hover:-translate-y-1 hover:bg-[#111111] hover:text-[#f4efe6]"
-              >
-                <div>
-                  <div class="flex items-start justify-between gap-3">
-                    <h3 class="font-display truncate text-lg font-bold group-hover:text-[#d94e1f]">${r.name}</h3>
-                    ${
-                      r.language
-                        ? `<span class="shrink-0 border border-current/25 px-2 py-0.5 font-mono text-[10px]">${r.language}</span>`
-                        : ""
-                    }
-                  </div>
-                  <p class="mt-3 line-clamp-3 text-xs leading-relaxed opacity-75">
-                    ${r.description || "Built and published autonomously by Coding Fennec."}
-                  </p>
-                </div>
-                <div class="mt-6 flex items-center justify-between border-t border-current/15 pt-4 font-mono text-[11px] opacity-70">
-                  <span>★ ${r.stargazers_count || 0} · ${new Date(r.updated_at).toLocaleDateString()}</span>
-                  <span class="font-semibold text-[#d94e1f]">Open ↗</span>
-                </div>
-              </a>`,
-            )
-            .join("");
-        } catch (err) {
-          grid.innerHTML = `
-            <div class="col-span-full border border-[#d94e1f] p-6 text-center font-mono text-xs text-[#d94e1f]">
-              Could not reach GitHub API (${err.message}).
-            </div>`;
         }
-      }
-      loadRepos();
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              observer.unobserve(entry.target);
+      // 3. Interactive pipeline detail panel
+      const PHASES = [
+        {
+          tag: "Phase 01 · Research",
+          gate: "Gate: Budget & Novelty",
+          title: "Finds real problems worth solving.",
+          body: "Runs multi-angle web research across community pain points, commercial pricing, and open-source gaps. Cross-checks completed goals so it never duplicates an app it already shipped.",
+          chips: ["SearXNG + HN", "3-Angle Scan", "Anti-Duplicate"],
+          code: `{ "action": "RESEARCH",\n  "candidates": 4,\n  "winner_score": "18 / 20",\n  "duplicate_check": "clear" }`,
+        },
+        {
+          tag: "Phase 02 · Architect",
+          gate: "Gate: Clear Criteria",
+          title: "Plans cohesive systems in small slices.",
+          body: "Writes a domain-tailored DESIGN.md, data model, and evolving backlog of 8–15 minute vertical slices so every milestone stays focused and verifiable.",
+          chips: ["DESIGN.md", "8–15 min slices", "Max 4 files"],
+          code: `{ "action": "THINK",\n  "goal": "active",\n  "backlog_size": 15,\n  "first_task": "DESIGN.md + vertical slice" }`,
+        },
+        {
+          tag: "Phase 03 · Build & QA",
+          gate: "Gate: 0 Errors · 0 Overflow",
+          title: "Builds and proves it works in Chromium.",
+          body: "Works inside an isolated git worktree, runs fast syntax/build checks, verifies auth/CRUD reload persistence, and tests both desktop (1280px) and mobile (390px) viewports.",
+          chips: ["Git Worktree", "Playwright QA", "390px Mobile"],
+          code: `$ npm run build && pytest -q\n$ node qa-check.mjs\n✓ desktop 1280px: 0 console errors\n✓ mobile 390px: overflow=0, menu ok`,
+        },
+        {
+          tag: "Phase 04 · Ship",
+          gate: "Gate: Safety Scan Passed",
+          title: "Polishes, scans, and publishes publicly.",
+          body: "Runs a Critic & Polish pass, records an H.264 MP4 + inline GIF demo, scans tracked files for secrets or .env leaks, and pushes cleanly to @codingfennec.",
+          chips: ["Secret Scan", "Critic Pass", "GitHub Auto-Push"],
+          code: `[safety] tracked .env files: 0\n[safety] secret patterns: 0\n[github] pushed HEAD -> main\n✓ live at github.com/codingfennec`,
+        },
+      ];
+      const stepCards = [...document.querySelectorAll("#pipeline-steps .step-card")];
+      const pTag = document.getElementById("phase-tag");
+      const pGate = document.getElementById("phase-gate");
+      const pTitle = document.getElementById("phase-title");
+      const pBody = document.getElementById("phase-body");
+      const pChips = document.getElementById("phase-chips");
+      const pCode = document.getElementById("phase-code");
+
+      function showPhase(i) {
+        const d = PHASES[i];
+        stepCards.forEach((c, idx) => c.classList.toggle("active", idx === i));
+        pTag.textContent = d.tag;
+        pGate.textContent = d.gate;
+        pTitle.textContent = d.title;
+        pBody.textContent = d.body;
+        pChips.innerHTML = d.chips
+          .map((c) => `<span class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-center font-mono text-[11px] text-zinc-300">${c}</span>`)
+          .join("");
+        pCode.textContent = d.code;
+      }
+
+      let stepIdx = 0;
+      let autoCycle = setInterval(() => {
+        stepIdx = (stepIdx + 1) % PHASES.length;
+        showPhase(stepIdx);
+      }, 3600);
+      showPhase(0);
+      stepCards.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearInterval(autoCycle);
+          stepIdx = Number(btn.dataset.phase);
+          showPhase(stepIdx);
+        });
+      });
+
+      // 4. Interactive constellation canvas
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, mouse = { x: -999, y: -999 };
+      const pts = [];
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      for (let i = 0; i < 48; i++) {
+        pts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+        });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = "rgba(255, 130, 70, 0.55)";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+            const d = Math.hypot(dx, dy);
+            if (d < 130) {
+              ctx.strokeStyle = `rgba(255, 90, 31, ${(1 - d / 130) * 0.16})`;
+              ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
             }
           }
-        },
-        { threshold: 0.12 },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+          const md = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
+          if (md < 170) {
+            ctx.strokeStyle = `rgba(255, 179, 71, ${(1 - md / 170) * 0.4})`;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
 
-      // Scroll-linked timeline progress bar + active steps
-      const timelineWrap = document.getElementById("timeline-wrap");
-      const timelineProgress = document.getElementById("timeline-progress");
-      const timelineSteps = Array.from(document.querySelectorAll(".timeline-step"));
-      function updateTimeline() {
-        if (!timelineWrap || !timelineProgress) return;
-        const rect = timelineWrap.getBoundingClientRect();
-        const viewMid = window.innerHeight * 0.65;
-        const pct = Math.max(0, Math.min(100, ((viewMid - rect.top) / rect.height) * 100));
-        timelineProgress.style.height = `${pct}%`;
-        for (const step of timelineSteps) {
-          const sRect = step.getBoundingClientRect();
-          step.classList.toggle("active", sRect.top < viewMid);
+      // 5. Count-up helper
+      function animateCount(el, target) {
+        const start = performance.now();
+        const dur = 900;
+        function frame(now) {
+          const p = Math.min(1, (now - start) / dur);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // 6. GitHub repos (text-only 3D tilt cards)
+      const grid = document.getElementById("grid");
+      const filtersEl = document.getElementById("filters");
+      const searchEl = document.getElementById("search");
+      let allRepos = [];
+      let activeLang = "all";
+
+      function pretty(s) {
+        return s.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const list = allRepos.filter((r) => {
+          const okLang = activeLang === "all" || (r.language || "Other") === activeLang;
+          const okQ = !q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q);
+          return okLang && okQ;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-white/10 p-12 text-center font-mono text-xs text-zinc-500">No matching repositories.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((r, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          const lang = r.language || "Other";
+          const stars = r.stargazers_count || 0;
+          const topics = (r.topics || []).slice(0, 3);
+          return `
+            <a
+              href="${r.html_url}"
+              target="_blank"
+              rel="noreferrer"
+              class="tilt-card group flex flex-col justify-between rounded-2xl p-7"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                  <span class="text-[#ff5a1f]">${num}</span>
+                  <span class="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">↗</span>
+                </div>
+                <h3 class="font-syne mt-5 text-2xl font-bold tracking-tight text-white">
+                  ${pretty(r.name)}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                  ${r.description || "Autonomous open-source application built by Fennec."}
+                </p>
+                ${topics.length ? `<div class="mt-5 flex flex-wrap gap-1.5">${topics.map((t) => `<span class="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-zinc-400">${t}</span>`).join("")}</div>` : ""}
+              </div>
+              <div class="mt-7 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px]">
+                <span class="text-zinc-300">${lang}</span>
+                <span class="${stars > 0 ? "text-[#ffb347]" : "text-zinc-600"}">${stars > 0 ? `★ ${stars}` : "—"}</span>
+              </div>
+            </a>`;
+        }).join("");
+
+        // Subtle 3D tilt on hover
+        grid.querySelectorAll(".tilt-card").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const b = card.getBoundingClientRect();
+            const rx = ((e.clientY - b.top) / b.height - 0.5) * -7;
+            const ry = ((e.clientX - b.left) / b.width - 0.5) * 7;
+            card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      async function load() {
+        try {
+          const res = await fetch("https://api.github.com/users/codingfennec/repos?sort=pushed&per_page=100");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          allRepos = data.filter((r) => !r.fork && r.name !== "codingfennec.github.io");
+
+          animateCount(document.getElementById("count-repos"), allRepos.length);
+          animateCount(document.getElementById("count-stars"), allRepos.reduce((s, r) => s + (r.stargazers_count || 0), 0));
+          animateCount(document.getElementById("count-langs"), new Set(allRepos.map((r) => r.language).filter(Boolean)).size);
+
+          for (const lang of [...new Set(allRepos.map((r) => r.language || "Other"))].sort()) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.dataset.lang = lang;
+            btn.setAttribute("aria-pressed", "false");
+            btn.className = "filter-chip rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition hover:border-white/40";
+            btn.textContent = lang;
+            filtersEl.appendChild(btn);
+          }
+
+          filtersEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-lang]");
+            if (!btn) return;
+            activeLang = btn.dataset.lang;
+            filtersEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+            render();
+          });
+          searchEl.addEventListener("input", render);
+          render();
+        } catch (err) {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-red-500/30 p-10 text-center font-mono text-xs text-red-400">GitHub API error: ${err.message}</div>`;
         }
       }
-      window.addEventListener("scroll", updateTimeline, { passive: true });
-      window.addEventListener("resize", updateTimeline, { passive: true });
-      updateTimeline();
-
-      // Scroll-linked parallax accents
-      const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
-      function updateParallax() {
-        const y = window.scrollY;
-        for (const el of parallaxEls) {
-          const speed = Number(el.getAttribute("data-parallax") || 0);
-          el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
-        }
-      }
-      window.addEventListener("scroll", updateParallax, { passive: true });
-      updateParallax();
+      load();
     </script>
   </body>
 </html>
