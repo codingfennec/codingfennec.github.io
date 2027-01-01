@@ -590,6 +590,15 @@
                 class="group flex flex-col justify-between border border-[#111111] bg-[#f4efe6] p-6 transition hover:-translate-y-1 hover:bg-[#111111] hover:text-[#f4efe6]"
               >
                 <div>
+                  <div class="mb-4 overflow-hidden border border-[#111111]/15 bg-[#111111]/5">
+                    <img
+                      src="https://raw.githubusercontent.com/codingfennec/${r.name}/${r.default_branch || "main"}/docs/demo.gif"
+                      alt="${r.name} demo"
+                      loading="lazy"
+                      class="h-40 w-full object-cover object-top"
+                      onerror="this.parentElement.style.display='none'"
+                    />
+                  </div>
                   <div class="flex items-start justify-between gap-3">
                     <h3 class="font-display truncate text-lg font-bold group-hover:text-[#d94e1f]">${r.name}</h3>
                     ${
